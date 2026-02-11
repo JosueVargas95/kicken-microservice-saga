@@ -1,0 +1,46 @@
+{
+  "name": "kitchen-microservice",
+  "module": "./app/server.mts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/bun": "latest",
+    "@types/express": "5.0.5",
+    "@types/node": "24.10.1",
+    "dotenv": "17.2.3",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.4",
+    "globals": "16.5.0",
+    "jiti": "2.6.1",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.0",
+    "@types/amqplib": "0.10.8"
+  },
+  "peerDependencies": {},
+  "dependencies": {
+    "amqplib": "0.10.9",
+    "express": "5.1.0",
+    "express-rate-limit": "8.2.1",
+    "helmet": "8.1.0",
+    "pino": "10.1.0",
+    "pino-pretty": "13.1.2",
+    "typeorm": "0.3.27",
+    "zod": "4.1.13"
+  },
+  "scripts": {
+    "dev": "tsx --watch ./app/server.mts",
+    "build": "bun build ./app/server.mts --outdir dist --minify --target bun",
+    "start": "node dist/server.js",
+    "sync:db": "tsx ./app/infrastructure/orm/sequelize/actions/sync.mts",
+    "prettier-fix": "npx prettier . --write",
+    "eslint-fix": "npx eslint src --fix",
+    "seed": "tsx ./app/infrastructure/orm/typeorm/seeders/recipes.mts"
+  },
+  "engines": {
+    "node": "22"
+  }
+}

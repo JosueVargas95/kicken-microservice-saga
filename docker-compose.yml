@@ -1,0 +1,39 @@
+services:
+  kitchen-db:
+    container_name: kitchen-db
+    image: postgres:14.1
+    environment:
+      POSTGRES_USER: kitchen
+      POSTGRES_PASSWORD: kitchen
+      POSTGRES_DB: kitchen_db
+      TZ: "America/Mexico_City"
+    ports:
+      - "5433:5432"
+    volumes:
+      - kitchen-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kitchen -d kitchen_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+    # kitchen-microservice:
+    #   container_name: kitchen-microservice
+    #   build:
+    #     dockerfile: dockerfile
+    #   ports:
+    #     - "3001:3001"
+    #   depends_on:
+    #     order-db:
+    #       condition: service_healthy
+    #   environment:
+    #     POSTGREST_DATABASE: kitchen_db
+    #     POSTGREST_USERNAME: kitchen
+    #     POSTGREST_HOST: kitchen-db
+    #     POSTGREST_PORT: 5432
+    #     POSTGREST_PASSWORD: kitchen
+
+volumes:
+  kitchen-data:

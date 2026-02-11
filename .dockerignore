@@ -1,0 +1,9 @@
+node_modules
+.editorconfig
+.prettierignore
+.prettierrc
+bun.lock
+eslint.config.mjs
+README
+dist
+documentation
